@@ -73,7 +73,7 @@
     <h1 id="page-title">CASCADE</h1>
     <p class="lead">Collaborative Anticipatory Stacking with Collision-Aware Dynamic Execution. Built on a 7-DoF Franka Emika Panda arm with an Intel RealSense D455 camera in ROS 2 Humble and MoveIt 2, CASCADE explores proactive human-robot collaboration in shared cube-stacking tasks—combining real-time hand and object tracking, dynamic collision avoidance, anticipatory task allocation, and intention prediction.</p>
     <div class="legend" style="margin-top:22px">
-      <span class="chip chip--progress">Perception &amp; safety pipeline functional</span>
+      <span class="chip chip--progress">Dynamic execution complete &amp; tested</span>
       <span class="chip chip--invest">Intention models under investigation</span>
     </div>
   </div>
@@ -132,13 +132,13 @@
         <li class="stage">
           <span class="n">05</span>
           <h4>Safe execution</h4>
-          <p>Sphere-based dynamic obstacle boundaries, MoveIt 2 trajectory replanning, and distance-based safety zones on the Panda.</p>
-          <span class="chip chip--progress">Functional</span>
+          <p>Sphere-based dynamic obstacle boundaries, MoveIt 2 trajectory replanning, and distance-based safety zones—completed and tested on the Panda hardware.</p>
+          <span class="chip chip--progress">Completed</span>
         </li>
       </ol>
 
       <div class="legend"><small>Status of each stage:</small>
-        <span class="chip chip--progress">Functional / In progress</span>
+        <span class="chip chip--progress">Completed / In progress</span>
         <span class="chip chip--invest">Under investigation</span>
         <span class="chip chip--planned">Planned</span>
       </div>
@@ -216,9 +216,9 @@
         <p>The system will monitor the required assembly sequence and detect incorrect component placement. The intended recovery is to remove or reverse the misplaced part and restore the target sequence.</p>
       </div>
       <div class="cap">
-        <div class="cap-top"><span class="letter">D</span><span class="chip chip--progress">Functional</span></div>
+        <div class="cap-top"><span class="letter">D</span><span class="chip chip--progress">Completed</span></div>
         <h4>Collision-Aware Dynamic Execution</h4>
-        <p>Filtered depth perception feeds sphere-based hand and obstacle boundaries into MoveIt 2 for real-time trajectory replanning, paired with distance-based safety zones and a 1 kHz Cartesian impedance controller.</p>
+        <p>Completed and tested on the Franka Panda. Filtered depth perception feeds sphere-based hand and obstacle boundaries into MoveIt 2 for real-time trajectory replanning, paired with distance-based safety zones and a 1 kHz Cartesian impedance controller.</p>
       </div>
     </div>
     <div class="zones reveal">
@@ -262,12 +262,12 @@
       <h2 id="claims-title">What is not claimed yet.</h2>
     </div>
     <div class="prose reveal">
-      <p>CASCADE is ongoing. While the perception, obstacle-filtering, and control foundations are running on the Panda, I do not yet report:</p>
+      <p>CASCADE is ongoing. While perception, obstacle filtering, and collision-aware dynamic execution are completed and tested on the Panda, I do not yet report:</p>
       <ul class="bullets">
         <li>a finished dataset or final participant count,</li>
         <li>model accuracy or latency benchmarks for action or intention prediction,</li>
         <li>autonomous sequence monitoring and error recovery,</li>
-        <li>human-subject validation of the safety zones or end-to-end cycle-time reductions.</li>
+        <li>multi-participant human-subject study results or end-to-end cycle-time benchmarks.</li>
       </ul>
       <p>I will update this page and the status labels as experimental results become available.</p>
     </div>
