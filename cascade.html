@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CASCADE: Proactive Human-Robot Collaboration | Fida Hussain</title>
-<meta name="description" content="CASCADE: Fida Hussain's final year project on a Franka Panda robot that predicts human actions and works safely alongside people in shared assembly.">
+<meta name="description" content="CASCADE: Fida Hussain's final year project on a 7-DoF Franka Emika Panda with Intel RealSense D455, ROS 2 Humble, MoveIt 2, hand tracking, dynamic collision avoidance, and human intention prediction.">
 <meta name="theme-color" content="#080b10">
 <meta property="og:title" content="CASCADE: Proactive Human-Robot Collaboration | Fida Hussain">
-<meta property="og:description" content="Human intention prediction, anticipatory task allocation and collision-aware execution on the Franka Emika Panda.">
+<meta property="og:description" content="Human intention prediction, anticipatory task allocation and collision-aware dynamic execution on the Franka Emika Panda in ROS 2 Humble.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fidahussain.me/cascade.html">
 <meta property="og:image" content="https://fidahussain.me/fida-hussain.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="CASCADE: Proactive Human-Robot Collaboration | Fida Hussain">
-<meta name="twitter:description" content="Human intention prediction, anticipatory task allocation and collision-aware execution on the Franka Emika Panda.">
+<meta name="twitter:description" content="Human intention prediction, anticipatory task allocation and collision-aware dynamic execution on the Franka Emika Panda in ROS 2 Humble.">
 <meta name="twitter:image" content="https://fidahussain.me/fida-hussain.jpg">
 <link rel="canonical" href="https://fidahussain.me/cascade.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,15 @@
     "name": "Fida Hussain",
     "url": "https://fidahussain.me/"
   },
-  "about": ["Human-Robot Collaboration", "Human Intention Prediction", "Collision Avoidance", "Franka Emika Panda"]
+  "about": [
+    "Human-Robot Collaboration",
+    "Human Intention Prediction",
+    "Dynamic Collision Avoidance",
+    "Franka Emika Panda",
+    "ROS 2 Humble",
+    "MoveIt 2",
+    "Intel RealSense D455"
+  ]
 }
 </script>
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.add('no-reveal');},1500);</script>
@@ -61,12 +69,12 @@
 <section class="page-hero" id="top" aria-labelledby="page-title">
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / CASCADE</p>
-    <p class="eyebrow">Final year project · 2025 to present</p>
+    <p class="eyebrow">Final year project · 2025 to present · Human-Centered Robotics Lab, UET Lahore</p>
     <h1 id="page-title">CASCADE</h1>
-    <p class="lead">Collaborative Anticipatory Stacking with Collision-Aware Dynamic Execution. CASCADE explores proactive human-robot collaboration in assembly and stacking tasks. The system aims to understand human actions, anticipate upcoming intentions, coordinate task allocation, monitor assembly sequences, and adapt robot motion to maintain safe collaboration.</p>
+    <p class="lead">Collaborative Anticipatory Stacking with Collision-Aware Dynamic Execution. Built on a 7-DoF Franka Emika Panda arm with an Intel RealSense D455 camera in ROS 2 Humble and MoveIt 2, CASCADE explores proactive human-robot collaboration in shared cube-stacking tasks—combining real-time hand and object tracking, dynamic collision avoidance, anticipatory task allocation, and intention prediction.</p>
     <div class="legend" style="margin-top:22px">
-      <span class="chip chip--progress">Ongoing research</span>
-      <span class="chip chip--invest">Models under investigation</span>
+      <span class="chip chip--progress">Perception &amp; safety pipeline functional</span>
+      <span class="chip chip--invest">Intention models under investigation</span>
     </div>
   </div>
 </section>
@@ -79,7 +87,7 @@
     </div>
     <div class="prose reveal">
       <p>In most human-robot collaboration, the robot waits for a person to finish a step and then responds. Shared work becomes slow and stop-start, and the person and the robot may reach for the same part.</p>
-      <p>People avoid this by anticipating each other. CASCADE studies whether a robot can do the same: watch the human hand, estimate what comes next, choose a different component to work on, and keep the person safe throughout.</p>
+      <p>People avoid this by anticipating each other. CASCADE studies whether a robot can do the same: watch the human hand, estimate what comes next, choose a different component to work on, and continuously adapt its trajectory to keep the person safe throughout.</p>
     </div>
   </div>
 </section>
@@ -89,51 +97,97 @@
     <div class="section-head reveal">
       <p class="eyebrow">System architecture</p>
       <h2 id="arch-title">Five stages from observation to safe motion.</h2>
-      <p>The platform is a Franka Emika Panda arm with an RGB-D camera, controlled through ROS 2 and Python.</p>
+      <p>The platform runs on a 7-DoF Franka Emika Panda (<code>libfranka</code>) with an Intel RealSense D455 RGB-D camera, orchestrated through ROS 2 Humble, MoveIt 2, C++, and Python.</p>
     </div>
     <div class="reveal">
       <div class="pipe-ends" aria-hidden="true">
-  <span>Input: human hands and the shared workspace (RGB-D)</span>
-  <span>Output: collision-aware Panda motion (ROS 2)</span>
-</div>
-<ol class="pipeline" aria-label="CASCADE system architecture, five stages">
-  <li class="stage">
-    <span class="n">01</span>
-    <h4>Perception</h4>
-    <p>RGB-D camera and hand tracking observe the person and the components.</p>
-    <span class="chip chip--progress">In progress</span>
-  </li>
-  <li class="stage">
-    <span class="n">02</span>
-    <h4>Intention prediction</h4>
-    <p>Sequence models (LSTM, Transformer) estimate the next human action.</p>
-    <span class="chip chip--invest">Under investigation</span>
-  </li>
-  <li class="stage">
-    <span class="n">03</span>
-    <h4>Task allocation</h4>
-    <p>The robot picks a different component from the one the person will likely take.</p>
-    <span class="chip chip--progress">In progress</span>
-  </li>
-  <li class="stage">
-    <span class="n">04</span>
-    <h4>Sequence monitoring</h4>
-    <p>Check the assembly order, detect wrong placement and restore the sequence.</p>
-    <span class="chip chip--planned">Planned</span>
-  </li>
-  <li class="stage">
-    <span class="n">05</span>
-    <h4>Safe execution</h4>
-    <p>Distance-based safety zones adapt the speed and path of the Panda.</p>
-    <span class="chip chip--progress">In progress</span>
-  </li>
-</ol>
+        <span>Input: RealSense D455 RGB-D, MediaPipe hands &amp; AprilTag poses</span>
+        <span>Output: collision-aware MoveIt 2 &amp; 1 kHz Panda execution</span>
+      </div>
+      <ol class="pipeline" aria-label="CASCADE system architecture, five stages">
+        <li class="stage">
+          <span class="n">01</span>
+          <h4>Perception</h4>
+          <p>Intel RealSense D455 with MediaPipe hand tracking, AprilTag 6-DoF cube poses in <code>panda_link0</code>, URDF self-filtering, and ray-shadow masking.</p>
+          <span class="chip chip--progress">Functional</span>
+        </li>
+        <li class="stage">
+          <span class="n">02</span>
+          <h4>Intention prediction</h4>
+          <p>Sequence models (LSTM, Transformer) trained on 15 Hz synchronized hand-and-object trajectories to anticipate the next human action.</p>
+          <span class="chip chip--invest">Under investigation</span>
+        </li>
+        <li class="stage">
+          <span class="n">03</span>
+          <h4>Task allocation</h4>
+          <p>Proactive component selection via Dynamic High-Level Task Maps (HTM) so the arm picks a different cube from the one the person is targeting.</p>
+          <span class="chip chip--progress">In progress</span>
+        </li>
+        <li class="stage">
+          <span class="n">04</span>
+          <h4>Sequence monitoring</h4>
+          <p>Monitor the required assembly order, detect incorrect placement, and recover by reversing or correcting the step.</p>
+          <span class="chip chip--planned">Planned</span>
+        </li>
+        <li class="stage">
+          <span class="n">05</span>
+          <h4>Safe execution</h4>
+          <p>Sphere-based dynamic obstacle boundaries, MoveIt 2 trajectory replanning, and distance-based safety zones on the Panda.</p>
+          <span class="chip chip--progress">Functional</span>
+        </li>
+      </ol>
 
       <div class="legend"><small>Status of each stage:</small>
-        <span class="chip chip--progress">In progress</span>
+        <span class="chip chip--progress">Functional / In progress</span>
         <span class="chip chip--invest">Under investigation</span>
         <span class="chip chip--planned">Planned</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="stack-title">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <p class="eyebrow">Implementation milestones</p>
+      <h2 id="stack-title">Modular ROS 2 stack and solved perception bottlenecks.</h2>
+      <div class="prose" style="margin-top:16px">
+        <p>The software architecture is split into dedicated ROS 2 Humble packages so perception, obstacle filtering, and manipulation run cleanly in parallel.</p>
+        <ul class="bullets">
+          <li><strong>URDF self-filtering with dynamic geometry padding</strong> removes self-occlusion artifacts where the Panda arm blocks the D455 depth view.</li>
+          <li><strong>Vectorized camera ray-shadow masking</strong> eliminates depth camera "flying-pixel" edge artifacts across optical shadow regions.</li>
+          <li><strong>Obstacle-pipeline tuning</strong> adjusts sphere-density parameters and dampens depth-filter noise to prevent collision-avoidance stalling during MoveIt 2 replanning.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="table-wrap">
+        <table class="data" style="min-width:0">
+          <tbody>
+            <tr>
+              <th scope="row"><code>cascade_perception</code></th>
+              <td>RealSense D455 parsing, MediaPipe hand keypoints, and AprilTag 6-DoF poses in <code>panda_link0</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>cascade_obstacle_pipeline</code></th>
+              <td>URDF self-filtering, ray-shadow masking, and dynamic sphere-based avoidance boundaries</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>cascade_manipulation</code></th>
+              <td>Dynamic pick-and-place orchestration via Dynamic High-Level Task Maps (HTM) and MoveIt 2</td>
+            </tr>
+            <tr>
+              <th scope="row">Data collector node</th>
+              <td>Synchronized logging of human hand and workspace cube poses at 15 Hz</td>
+            </tr>
+            <tr>
+              <th scope="row">Low-level control</th>
+              <td>1 kHz C++ Cartesian impedance loop over <code>libfranka</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Core ROS 2 Humble packages and control nodes developed for the Panda testbed.</p>
     </div>
   </div>
 </section>
@@ -146,31 +200,31 @@
     </div>
     <div class="caps reveal">
       <div class="cap">
-        <div class="cap-top"><span class="letter">A</span><span class="chip chip--progress">In progress</span></div>
+        <div class="cap-top"><span class="letter">A</span><span class="chip chip--invest">Under investigation</span></div>
         <h4>Human Intention Prediction</h4>
-        <p>RGB-D observations are used to study human hand movements and predict upcoming actions: reaching, grasping, transporting, placing, retracting and idle.</p>
-        <p>LSTM and Transformer models are under investigation. No accuracy figures are reported yet.</p>
+        <p>Intel RealSense D455 observations with MediaPipe hand tracking and 15 Hz state logging capture human hand movements to predict upcoming actions: reaching, grasping, transporting, placing, retracting, and idle.</p>
+        <p>LSTM and Transformer sequence models are under investigation. No accuracy figures are reported yet.</p>
       </div>
       <div class="cap">
         <div class="cap-top"><span class="letter">B</span><span class="chip chip--progress">In progress</span></div>
         <h4>Anticipatory Task Allocation</h4>
-        <p>The robot anticipates which component the human is likely to collect and proactively selects another suitable task, reducing competition for the same object.</p>
+        <p>Using AprilTag object localization in <code>panda_link0</code> and Dynamic High-Level Task Maps (HTM), the robot anticipates which component the human is likely to collect and proactively selects another suitable cube to avoid workspace conflict.</p>
       </div>
       <div class="cap">
         <div class="cap-top"><span class="letter">C</span><span class="chip chip--planned">Planned</span></div>
         <h4>Assembly Sequence Monitoring and Error Recovery</h4>
-        <p>The system should monitor the required assembly sequence and detect incorrect component placement. The intended recovery is to remove or reverse the placement and restore the required sequence.</p>
+        <p>The system will monitor the required assembly sequence and detect incorrect component placement. The intended recovery is to remove or reverse the misplaced part and restore the target sequence.</p>
       </div>
       <div class="cap">
-        <div class="cap-top"><span class="letter">D</span><span class="chip chip--progress">In progress</span></div>
+        <div class="cap-top"><span class="letter">D</span><span class="chip chip--progress">Functional</span></div>
         <h4>Collision-Aware Dynamic Execution</h4>
-        <p>Distance-based safety zones adapt robot behaviour, implemented in ROS 2.</p>
+        <p>Filtered depth perception feeds sphere-based hand and obstacle boundaries into MoveIt 2 for real-time trajectory replanning, paired with distance-based safety zones and a 1 kHz Cartesian impedance controller.</p>
       </div>
     </div>
     <div class="zones reveal">
       <div class="zone z1"><b>Safe zone</b><span>Normal execution.</span></div>
       <div class="zone z2"><b>Caution zone</b><span>Reduced speed.</span></div>
-      <div class="zone z3"><b>Critical zone</b><span>Trajectory modification or stopping.</span></div>
+      <div class="zone z3"><b>Critical zone</b><span>Dynamic trajectory modification or stopping.</span></div>
     </div>
   </div>
 </section>
@@ -181,13 +235,14 @@
       <p class="eyebrow">Dataset plan</p>
       <h2 id="data-title">A custom manipulation dataset.</h2>
       <div class="prose" style="margin-top:16px">
-        <p>Fine-grained, labelled human actions during assembly are needed to train and test intention models. The dataset is being built from RGB-D hand-tracking recordings.</p>
+        <p>Fine-grained, labelled human actions during assembly are needed to train and evaluate intention models. A custom ROS 2 data collector node logs synchronized RealSense D455 hand keypoints and AprilTag cube poses at 15 Hz.</p>
       </div>
     </div>
     <div class="reveal">
       <div class="table-wrap">
         <table class="data" style="min-width:0">
           <tbody>
+            <tr><th scope="row">Logging rate</th><td class="num">15 Hz</td></tr>
             <tr><th scope="row">Participants (target)</th><td class="num">60 to 100</td></tr>
             <tr><th scope="row">Trials per participant (target)</th><td class="num">about 20</td></tr>
             <tr><th scope="row">Action classes</th><td>Reaching, grasping, transporting, placing, retracting, idle</td></tr>
@@ -195,7 +250,7 @@
           </tbody>
         </table>
       </div>
-      <p class="caption">These are planned targets, not completed numbers.</p>
+      <p class="caption">The 15 Hz logging pipeline is implemented; participant and trial counts remain planned targets.</p>
     </div>
   </div>
 </section>
@@ -207,14 +262,14 @@
       <h2 id="claims-title">What is not claimed yet.</h2>
     </div>
     <div class="prose reveal">
-      <p>CASCADE is ongoing. At this stage I do not report:</p>
+      <p>CASCADE is ongoing. While the perception, obstacle-filtering, and control foundations are running on the Panda, I do not yet report:</p>
       <ul class="bullets">
-        <li>a finished dataset or its size,</li>
-        <li>model accuracy for action or intention prediction,</li>
-        <li>autonomous error recovery,</li>
-        <li>safety validation of the distance-based zones with people.</li>
+        <li>a finished dataset or final participant count,</li>
+        <li>model accuracy or latency benchmarks for action or intention prediction,</li>
+        <li>autonomous sequence monitoring and error recovery,</li>
+        <li>human-subject validation of the safety zones or end-to-end cycle-time reductions.</li>
       </ul>
-      <p>I will update this page and the status labels as results become available.</p>
+      <p>I will update this page and the status labels as experimental results become available.</p>
     </div>
   </div>
 </section>
@@ -222,17 +277,18 @@
 <section class="section" aria-labelledby="rel-title">
   <div class="wrap two-col">
     <div class="reveal">
-      <p class="eyebrow">Foundations</p>
+      <p class="eyebrow">Foundations &amp; team</p>
       <h2 id="rel-title">Built on work from the Human-Centered Robotics Lab.</h2>
     </div>
     <div class="prose reveal">
       <ul class="bullets">
-        <li>A 1 kHz <a href="/#impedance">Cartesian impedance controller</a> on the same Franka Panda, supporting compliant physical interaction.</li>
-        <li>A manipulation pipeline with Pinocchio, MoveIt and AprilTag perception, from simulation to hardware.</li>
-        <li>A <a href="/#safe-planning">safety-filtered motion planner</a> (GPMP2, MPPI and control barrier functions), verified in simulation.</li>
+        <li>A 1 kHz <a href="/#impedance">Cartesian impedance controller</a> on the same Franka Panda (C++ / <code>libfranka</code>), where Genetic Algorithm tuning reduced final residual error to <strong>3.10 mm</strong> (from <strong>4.44 mm</strong> manual tuning, a 60.1% reduction over defaults) with <strong>71.92 mm</strong> RMS tracking error.</li>
+        <li>A manipulation pipeline with Pinocchio, MoveIt 2, and AprilTag perception, validated from simulation to hardware.</li>
+        <li>A <a href="/#safe-planning">safety-filtered motion planner</a> (GPMP2, MPPI, and control barrier functions), verified in simulation.</li>
       </ul>
+      <p>Developed at the Human-Centered Robotics Lab (UET Lahore) alongside teammates Zain Ali Zahid and Syed Irtaza Abbas.</p>
       <ul class="tags" style="margin-top:20px" aria-label="Technical platform">
-        <li>Franka Emika Panda</li><li>RGB-D camera</li><li>ROS 2</li><li>Python</li><li>LSTM / Transformer</li><li>Intention prediction</li>
+        <li>Franka Emika Panda</li><li>Intel RealSense D455</li><li>ROS 2 Humble</li><li>MoveIt 2</li><li>libfranka</li><li>MediaPipe</li><li>AprilTags</li><li>C++ / Python</li><li>LSTM / Transformer</li>
       </ul>
     </div>
   </div>
