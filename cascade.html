@@ -71,7 +71,7 @@
     <p class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / CASCADE</p>
     <p class="eyebrow">Final year project · 2025 to present · Human-Centered Robotics Lab, UET Lahore</p>
     <h1 id="page-title">CASCADE</h1>
-    <p class="lead">Collaborative Anticipatory Stacking with Collision-Aware Dynamic Execution. Built on a 7-DoF Franka Emika Panda arm with an Intel RealSense D455 camera in ROS 2 Humble and MoveIt 2, CASCADE explores proactive human-robot collaboration in shared cube-stacking tasks—combining real-time hand and object tracking, dynamic collision avoidance, anticipatory task allocation, and intention prediction.</p>
+    <p class="lead">Collaborative Anticipatory Stacking with Collision-Aware Dynamic Execution. Built on a 7-DoF Franka Emika Panda arm with an Intel RealSense D455 camera in ROS 2 Humble and MoveIt 2, CASCADE explores proactive human-robot collaboration in shared cube-stacking tasks—combining real-time hand and color-based object tracking, dynamic collision avoidance, anticipatory task allocation, and intention prediction.</p>
     <div class="legend" style="margin-top:22px">
       <span class="chip chip--progress">Dynamic execution complete &amp; tested</span>
       <span class="chip chip--invest">Intention models under investigation</span>
@@ -101,14 +101,14 @@
     </div>
     <div class="reveal">
       <div class="pipe-ends" aria-hidden="true">
-        <span>Input: RealSense D455 RGB-D, MediaPipe hands &amp; AprilTag poses</span>
+        <span>Input: RealSense D455 RGB-D, MediaPipe hands &amp; color-based cube detection</span>
         <span>Output: collision-aware MoveIt 2 &amp; 1 kHz Panda execution</span>
       </div>
       <ol class="pipeline" aria-label="CASCADE system architecture, five stages">
         <li class="stage">
           <span class="n">01</span>
           <h4>Perception</h4>
-          <p>Intel RealSense D455 with MediaPipe hand tracking, AprilTag 6-DoF cube poses in <code>panda_link0</code>, URDF self-filtering, and ray-shadow masking.</p>
+          <p>Intel RealSense D455 with MediaPipe hand tracking, color-based cube detection in <code>panda_link0</code>, URDF self-filtering, and ray-shadow masking.</p>
           <span class="chip chip--progress">Functional</span>
         </li>
         <li class="stage">
@@ -166,7 +166,7 @@
           <tbody>
             <tr>
               <th scope="row"><code>cascade_perception</code></th>
-              <td>RealSense D455 parsing, MediaPipe hand keypoints, and AprilTag 6-DoF poses in <code>panda_link0</code></td>
+              <td>RealSense D455 parsing, MediaPipe hand keypoints, and color-based cube detection in <code>panda_link0</code></td>
             </tr>
             <tr>
               <th scope="row"><code>cascade_obstacle_pipeline</code></th>
@@ -208,7 +208,7 @@
       <div class="cap">
         <div class="cap-top"><span class="letter">B</span><span class="chip chip--progress">In progress</span></div>
         <h4>Anticipatory Task Allocation</h4>
-        <p>Using AprilTag object localization in <code>panda_link0</code> and Dynamic High-Level Task Maps (HTM), the robot anticipates which component the human is likely to collect and proactively selects another suitable cube to avoid workspace conflict.</p>
+        <p>Using color-based cube localization in <code>panda_link0</code> and Dynamic High-Level Task Maps (HTM), the robot anticipates which component the human is likely to collect and proactively selects another suitable cube to avoid workspace conflict.</p>
       </div>
       <div class="cap">
         <div class="cap-top"><span class="letter">C</span><span class="chip chip--planned">Planned</span></div>
@@ -235,7 +235,7 @@
       <p class="eyebrow">Dataset plan</p>
       <h2 id="data-title">A custom manipulation dataset.</h2>
       <div class="prose" style="margin-top:16px">
-        <p>Fine-grained, labelled human actions during assembly are needed to train and evaluate intention models. A custom ROS 2 data collector node logs synchronized RealSense D455 hand keypoints and AprilTag cube poses at 15 Hz.</p>
+        <p>Fine-grained, labelled human actions during assembly are needed to train and evaluate intention models. A custom ROS 2 data collector node logs synchronized RealSense D455 hand keypoints and color-tracked cube poses at 15 Hz.</p>
       </div>
     </div>
     <div class="reveal">
@@ -288,7 +288,7 @@
       </ul>
       <p>Developed at the Human-Centered Robotics Lab (UET Lahore) alongside teammates Zain Ali Zahid and Syed Irtaza Abbas.</p>
       <ul class="tags" style="margin-top:20px" aria-label="Technical platform">
-        <li>Franka Emika Panda</li><li>Intel RealSense D455</li><li>ROS 2 Humble</li><li>MoveIt 2</li><li>libfranka</li><li>MediaPipe</li><li>AprilTags</li><li>C++ / Python</li><li>LSTM / Transformer</li>
+        <li>Franka Emika Panda</li><li>Intel RealSense D455</li><li>ROS 2 Humble</li><li>MoveIt 2</li><li>libfranka</li><li>MediaPipe</li><li>Color-based perception</li><li>C++ / Python</li><li>LSTM / Transformer</li>
       </ul>
     </div>
   </div>
